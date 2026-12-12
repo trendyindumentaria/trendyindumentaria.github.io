@@ -950,7 +950,7 @@ const CONFIG = {
   mpApiUrl: "https://script.google.com/macros/s/AKfycbyDMtnc6VHHhRsUCfzqzZnTuVL_KGyjutRLszcfizx_SbGbCKyuChDS33uv579rMhE-/exec", // programa de Google (Apps Script) que conecta con Mercado Pago
   mpSoloPrueba: false,           // true: el botón de Mercado Pago solo aparece entrando con ?mp=prueba (credenciales de prueba)
   descuentoGeneral: 0,          // % de rebaja directa sobre los precios (0 = sin rebaja). Clave descuento_general en «Envios»
-  descuentoExcluye: ["Calzado"], // categorías sin rebaja. Clave descuento_excluye en «Envios» (separadas por coma)
+  descuentoExcluye: ["Calzado"], // categorías o nombres de prendas sin rebaja. Clave descuento_excluye en «Envios» (separadas por coma)
   selloLanzamiento: 20,
   selloCodigo: "BIENVENIDA20",   // código que muestra/copia el sello al tocarlo (clave sello_codigo en «Envios»)          // % que muestra el sello dorado fijo (0 = oculto). Se reemplaza por la hoja «Envios», clave sello_lanzamiento
   descuentoTransferencia: 10,    // % de descuento pagando por transferencia (se reemplaza por la hoja «Envios»)
@@ -1305,7 +1305,7 @@ function openProduct(id){
   $("#stickyBuy").classList.remove("oculta"); document.querySelector("#modal .modal-box").scrollTop=0;
   vistaCompra(); updateSticky(); observarCompra(); marcarUrl();
 }
-function aplicaDescuento(p){const ex=CONFIG.descuentoExcluye.map(x=>slug(x));return CONFIG.descuentoGeneral>0&&!ex.includes(slug(p.categoria))&&!ex.includes(slug(p.subcategoria))}
+function aplicaDescuento(p){const ex=CONFIG.descuentoExcluye.map(x=>slug(x));return CONFIG.descuentoGeneral>0&&!ex.includes(slug(p.categoria))&&!ex.includes(slug(p.subcategoria))&&!ex.includes(slug(p.nombre))}
 function aplicarDescuentoGeneral(){
   // Mismo cálculo que el script de Mercado Pago (aplicarDescuento_ en Codigo.gs)
   PRODUCTS.forEach(p=>{if(aplicaDescuento(p)&&p.precio>0){p.precioLista=p.precio;p.precio=Math.round(p.precio*(100-CONFIG.descuentoGeneral)/100)}})}
