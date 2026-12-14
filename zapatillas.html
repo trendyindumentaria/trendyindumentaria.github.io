@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trendy · La pared de zapatillas</title>
+<meta name="description" content="Zapatillas a pedido en Trendy: Adidas Samba, New Balance 9060 y 530, Superstar y más. Tocá un par para verlo de cerca.">
+<meta name="theme-color" content="#DAD0C7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F5;--wall:#EDE3D9;--wall-2:#E3D6CA;--ink:#141414;--ink-2:#4A4643;--taupe:#8C7B70;--line:#E5DCD5;
+  --oak-1:#C9AE93;--oak-2:#A98C70;--oak-3:#7E6550;
+  --serif:'Playfair Display',Georgia,serif;--sans:'Jost','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--wall);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:linear-gradient(180deg,#F3EBE3 0,var(--wall) 260px,var(--wall-2) 100%)}
+a{color:inherit}
+.top{padding:18px 22px 8px;max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top a{font-size:.88rem;text-decoration:none;color:var(--ink-2)}
+.marca{font-family:var(--serif);font-size:1.3rem;letter-spacing:.16em;text-decoration:none;color:var(--ink)!important}
+header.intro{max-width:1180px;margin:0 auto;padding:22px 22px 6px}
+header.intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05}
+header.intro p{margin-top:10px;color:var(--ink-2);max-width:34em;font-weight:300;line-height:1.55}
+main{max-width:1180px;margin:0 auto;padding:10px 0 60px;min-height:50vh}
+.cargando{padding:60px 22px;color:var(--taupe)}
+
+/* ---- estante ---- */
+.shelf{position:relative;margin-top:34px}
+.shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 22px 4px}
+.shelf-head h2{font-family:var(--serif);font-weight:400;font-size:1.35rem}
+.shelf-head span{font-size:.92rem;color:var(--ink-2);white-space:nowrap}
+.rail{position:relative;display:flex;align-items:flex-end;gap:clamp(18px,4vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:30px 22px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.shelf::before{content:"";position:absolute;left:0;right:0;top:20px;height:230px;pointer-events:none;
+  background:radial-gradient(60% 90% at 50% 0,rgba(255,248,238,.75),rgba(255,248,238,0) 70%)}
+.board{height:16px;border-radius:2px;
+  background:linear-gradient(180deg,var(--oak-1) 0,var(--oak-2) 55%,var(--oak-3) 100%);
+  box-shadow:0 14px 18px -8px rgba(60,40,25,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.board::after{content:"";position:absolute;left:0;right:0;top:16px;height:22px;background:linear-gradient(180deg,rgba(60,40,25,.18),rgba(60,40,25,0))}
+.pair{flex:0 0 auto;scroll-snap-align:center;position:relative;display:flex;flex-direction:column;align-items:center;
+  background:none;border:0;cursor:pointer;padding:0;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.pair .shoe{position:relative;height:var(--h);display:flex;align-items:flex-end;justify-content:center}
+.pair img{display:block;max-height:100%;max-width:clamp(140px,38vw,230px);width:auto;height:auto;
+  filter:drop-shadow(0 10px 8px rgba(60,40,25,.22));transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pair:hover img,.pair:focus-visible img{transform:translateY(-6px) rotate(-2deg)}
+.pair .contact{position:absolute;bottom:-3px;left:12%;right:12%;height:10px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(50,35,25,.38),rgba(50,35,25,0))}
+.pair:focus-visible{outline:none}.pair:focus-visible .tag{outline:2px solid var(--ink);outline-offset:2px}
+.pair.levantado img{visibility:hidden}
+.pair.agot img{opacity:.55;filter:grayscale(.4) drop-shadow(0 10px 8px rgba(60,40,25,.18))}
+.tag{font-size:.72rem;letter-spacing:.03em;color:var(--ink-2);background:#FBF6EF;border:1px solid #E2D3C4;
+  padding:3px 8px 4px;white-space:nowrap;box-shadow:0 3px 6px rgba(60,40,25,.08);margin-top:26px}
+.rail-wrap{position:relative;--h:clamp(118px,30vw,178px)}
+.rail-wrap .board{position:absolute;left:10px;right:10px;top:calc(30px + var(--h) - 4px);z-index:0}
+.rail .pair{z-index:1}
+.hint{padding:40px 22px 0;font-size:.82rem;color:var(--taupe);line-height:1.6}
+.hint a{color:var(--ink)}
+
+/* ---- vista de cerca ---- */
+.stage{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:1fr auto;visibility:hidden}
+.stage.on{visibility:visible}
+.veil{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 38%,#FFF9F1 0,#EFE4D8 60%,#E2D3C5 100%);opacity:0;transition:opacity .4s}
+.stage.on .veil{opacity:1}
+.cerrar{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(251,248,245,.9);font-size:1.4rem;line-height:1;cursor:pointer;opacity:0;transition:opacity .3s}
+.stage.on .cerrar{opacity:1}
+.escena{position:relative;z-index:1;perspective:1100px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+.escena:active{cursor:grabbing}
+.pedestal{position:absolute;left:50%;bottom:9%;width:min(62vw,380px);height:34px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(60,40,25,.28),rgba(60,40,25,0));opacity:0;transition:opacity .4s .2s}
+.stage.listo .pedestal{opacity:1}
+.volador{position:fixed;z-index:55;transform-origin:0 0;will-change:transform;pointer-events:none}
+.volador .giro{width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
+.volador img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 24px rgba(60,40,25,.28));display:block}
+.ficha{position:relative;z-index:3;background:var(--bg);border-top:1px solid var(--line);padding:20px 22px calc(20px + env(safe-area-inset-bottom));
+  transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:560px;width:100%;margin:0 auto}
+.stage.listo .ficha{transform:none}
+.ficha h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.15}
+.ficha .linea{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ficha .precio{font-family:var(--serif);font-size:1.35rem;white-space:nowrap}
+.ficha .desc{color:var(--ink-2);font-weight:300;margin-top:4px;font-size:.95rem;line-height:1.5}
+.colores{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.colores button{font:inherit;font-size:.8rem;padding:6px 11px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink-2)}
+.colores button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+.ficha .nota{font-size:.8rem;color:var(--taupe);margin-top:10px}
+.cta{display:block;text-align:center;margin-top:14px;background:var(--ink);color:#fff;text-decoration:none;
+  font-size:.82rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:15px}
+.arrastra{position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 12px);left:22px;z-index:3;font-size:.78rem;color:var(--taupe);opacity:0;transition:opacity .4s .5s}
+.stage.listo .arrastra{opacity:1}
+@media (min-width:900px){
+  .stage{grid-template-columns:1fr 460px;grid-template-rows:1fr}
+  .stage .ficha{max-width:400px;margin:0 48px 0 0;align-self:center;transform:translateX(30px);opacity:0;transition:transform .45s,opacity .45s;border:1px solid var(--line)}
+  .stage.listo .ficha{transform:none;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="marca" href="./">TRENDY</a><a href="./#catalogo">Volver a la tienda</a></div>
+<header class="intro">
+  <h1>La pared de zapatillas</h1>
+  <p>Tocá un par para verlo de cerca. Todas son a pedido: las encargamos en tu talle.</p>
+</header>
+<main id="pared"><p class="cargando">Acomodando las zapatillas en los estantes…</p></main>
+
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="veil"></div>
+  <button class="cerrar" id="cerrar" aria-label="Volver a la pared">×</button>
+  <span class="arrastra" id="arrastra">Deslizá para girarla</span>
+  <div class="escena" id="escena"><div class="pedestal"></div></div>
+  <div class="ficha" role="dialog" aria-modal="true" aria-labelledby="fNombre">
+    <div class="linea"><h3 id="fNombre"></h3><span class="precio" id="fPrecio"></span></div>
+    <p class="desc" id="fDesc"></p>
+    <div class="colores" id="fColores"></div>
+    <a class="cta" id="fCta">Elegir talle y encargar</a>
+    <p class="nota" id="fNota">Se encargan a pedido, en tu talle.</p>
+  </div>
+</div>
+
+<script>
+{
+/* Planilla publicada (la misma que usa la tienda) */
+const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vRebpf8r6xx1xze75vMvfPWE9ZJBPWxXCL1ftLltYOlZ_1yOVEn9CN7W5znIel-IAu4BtnHLvBMiZEx/pub?gid=0&single=true&output=csv";
+/* Fotos recortadas que existen en Fotos_zapatillas/recortes (nombre de la foto original → ancho, alto).
+   Cada color usa la primera foto de su fila que tenga recorte; si no tiene ninguna, ese color no aparece en la pared. */
+const RECORTES={"adidas_sl": [362, 460], "converse_allstar": [415, 460], "new _9060_totalmarron": [340, 460], "new530_azulblanca": [536, 460], "new530_blanca": [422, 460], "new530_camel": [404, 460], "new9060_caramelo": [441, 460], "new9060_rosa": [429, 460], "new_9060_beige": [371, 460], "new_9060_blanco1": [540, 460], "new_9060_tostado": [449, 460], "nike_pegasus": [395, 460], "samba_allblanco": [420, 460], "samba_blancoazul": [359, 460], "samba_bordo": [560, 433], "samba_camel": [560, 426], "samba_celeste": [388, 460], "samba_clasica": [386, 460], "samba_marron": [398, 460], "samba_verde1": [345, 460], "superstar_doradas": [384, 460], "superstar_marron": [364, 460], "superstar_rosa": [337, 460]};
+const GA_ID="G-KE7B1Q7X24";
+
+const $=s=>document.querySelector(s);
+const money=n=>"$"+Number(n).toLocaleString("es-AR");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const parsePrice=v=>{const t=String(v==null?"":v).trim().replace(/[,.]\d{1,2}$/,"");return Number(t.replace(/[^\d]/g,""))||0};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function track(ev,p){try{window.gtag&&gtag("event",ev,p||{})}catch(e){}}
+try{const sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(sc);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA_ID,{page_title:"La pared de zapatillas"})}catch(e){}
+
+function parseCSV(text){
+  const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true; else if(c==','){row.push(f);f=""} else if(c=='\n'){row.push(f);rows.push(row);row=[];f=""} else if(c!='\r')f+=c;}
+  if(f||row.length){row.push(f);rows.push(row)}
+  const head=rows.shift().map(h=>h.trim().toLowerCase());
+  return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]||"").trim()])));
+}
+function armar(rows){
+  const modelos=[],porNombre={};
+  rows.forEach(r=>{
+    if(!/calzado/i.test(r.categoria||"")) return;
+    const disp=String(r.disponible||"si").trim().toLowerCase(); if(disp==="no") return;
+    const nombre=String(r.nombre||"").trim(); if(!nombre) return;
+    const foto=String(r.fotos||"").split(",").map(x=>x.trim()).filter(Boolean).map(x=>x.replace(/\.[a-z0-9]+$/i,"")).find(x=>RECORTES[x]);
+    let m=porNombre[nombre];
+    if(!m){m=porNombre[nombre]={n:nombre,id:slug(nombre),p:parsePrice(r.precio),d:String(r.descripcion||"").trim(),cs:[],total:0};modelos.push(m)}
+    m.total++;
+    if(!foto) return;
+    const color=String(r.color||"").replace(/#[0-9a-f]{6}\b/i,"").trim();
+    m.cs.push({c:color,img:"Fotos_zapatillas/recortes/"+encodeURI(foto)+".webp",w:RECORTES[foto][0],h:RECORTES[foto][1],s:slug(color),agot:/^(sin\s*stock|agotad)/i.test(disp)});
+  });
+  return modelos.filter(m=>m.cs.length);
+}
+
+// ---- pared
+const pared=$("#pared");
+let DATA=[];
+function render(){
+  pared.innerHTML="";
+  DATA.forEach((m,mi)=>{
+    const sec=document.createElement("section");sec.className="shelf";
+    sec.innerHTML=`<div class="shelf-head"><h2>${esc(m.n)}</h2><span>${m.p?money(m.p):""}</span></div>
+    <div class="rail-wrap"><div class="board"></div><div class="rail">${m.cs.map((c,ci)=>`
+      <button class="pair${c.agot?" agot":""}" data-m="${mi}" data-c="${ci}" aria-label="${esc(m.n+(c.c?" "+c.c:""))}">
+        <span class="shoe"><img src="${c.img}" width="${c.w}" height="${c.h}" alt="" loading="${mi<2?"eager":"lazy"}"><span class="contact"></span></span>
+        <span class="tag">${esc(c.agot?"Sin stock":c.c||"Único color")}</span>
+      </button>`).join("")}</div></div>`;
+    pared.appendChild(sec);
+  });
+  const faltan=DATA.reduce((a,m)=>a+m.total-m.cs.length,0);
+  const hint=document.createElement("p");hint.className="hint";
+  hint.innerHTML="Deslizá cada estante hacia el costado para ver más colores."+(faltan?` Hay más colores en la <a href="./#catalogo">tienda</a>.`:"");
+  pared.appendChild(hint);
+}
+fetch(CSV_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{DATA=armar(parseCSV(t));
+  if(!DATA.length)throw 0; render(); abrirDesdeUrl()})
+  .catch(()=>{pared.innerHTML='<p class="hint">No pudimos cargar las zapatillas en este momento. <a href="./#catalogo">Verlas en la tienda</a>.</p>'});
+
+// ---- vista de cerca
+const stage=$("#stage"),escena=$("#escena");
+let vol=null,giro=null,origen=null,actual=null,rx=0,ry=0,idle=null,t0=0,drag=null;
+
+function destino(w,h){
+  const r=escena.getBoundingClientRect();
+  const maxW=Math.min(r.width*.86,620),maxH=r.height*.72;
+  const k=Math.min(maxW/w,maxH/h);
+  const W=w*k,H=h*k;
+  return {x:r.left+(r.width-W)/2,y:r.top+(r.height-H)/2-r.height*.02,w:W,h:H};
+}
+function abrir(btn){
+  const m=DATA[+btn.dataset.m],ci=+btn.dataset.c,c=m.cs[ci];
+  actual={mi:+btn.dataset.m,ci};origen=btn;
+  const img=btn.querySelector("img"),a=img.getBoundingClientRect();
+  llenarFicha();
+  track("view_item",{items:[{item_id:m.id,item_name:m.n,item_variant:c.c,item_category:"Calzado",price:m.p}],origen:"pared"});
+  stage.classList.add("on");stage.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+  vol=document.createElement("div");vol.className="volador";
+  vol.innerHTML=`<div class="giro"><img src="${c.img}" alt="${esc(m.n+" "+c.c)}"></div>`;
+  giro=vol.firstChild;
+  const b=destino(c.w,c.h);
+  Object.assign(vol.style,{left:b.x+"px",top:b.y+"px",width:b.w+"px",height:b.h+"px"});
+  vol.style.transform=`translate(${a.left-b.x}px,${a.top-b.y}px) scale(${a.width/b.w})`;
+  document.body.appendChild(vol);btn.classList.add("levantado");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    vol.style.transition=reduce?"none":"transform .6s cubic-bezier(.2,.8,.2,1)";
+    vol.style.transform="none";
+    giro.style.transition=reduce?"none":"transform .9s cubic-bezier(.2,.8,.2,1)";
+    giro.style.transform=reduce?"":"rotateY(-14deg) rotateX(4deg)";
+  }));
+  setTimeout(()=>{stage.classList.add("listo");giro.style.transition="";arrancarIdle();$("#cerrar").focus({preventScroll:true})},reduce?0:560);
+}
+function llenarFicha(){
+  const m=DATA[actual.mi],c=m.cs[actual.ci];
+  $("#fNombre").textContent=m.n;$("#fPrecio").textContent=m.p?money(m.p):"";
+  $("#fDesc").textContent=m.d+(c.c&&m.cs.length>1?" Color "+c.c.toLowerCase()+".":"");
+  const u=new URL("./",location.href);u.searchParams.set("p",m.id);if(c.s)u.searchParams.set("c",c.s);
+  $("#fCta").href=u.toString();
+  $("#fCta").textContent=c.agot?"Avisame cuando vuelva":"Elegir talle y encargar";
+  $("#fNota").textContent=c.agot?"Este color está sin stock por ahora.":"Se encargan a pedido, en tu talle.";
+  const box=$("#fColores");
+  box.innerHTML=m.cs.length>1?m.cs.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===actual.ci}">${esc(x.c)}</button>`).join(""):"";
+}
+function arrancarIdle(){cancelAnimationFrame(idle);t0=performance.now();const base=ry;
+  const loop=t=>{if(drag){idle=requestAnimationFrame(loop);return}
+    const k=(t-t0)/1000; ry=base*Math.exp(-k*1.2)+Math.sin(k*.9)*16*(1-Math.exp(-k*1.2)); rx=4+Math.sin(k*1.3)*2;
+    pintar(Math.sin(k*1.6)*6); idle=requestAnimationFrame(loop)};
+  if(!reduce) idle=requestAnimationFrame(loop)}
+function pintar(y=0){if(giro) giro.style.transform=`translateY(${y}px) rotateY(${ry}deg) rotateX(${rx}deg)`}
+escena.addEventListener("pointerdown",e=>{if(!giro)return;drag={x:e.clientX,y:e.clientY,ry,rx};escena.setPointerCapture(e.pointerId);$("#arrastra").style.opacity=0});
+escena.addEventListener("pointermove",e=>{if(!drag)return;ry=Math.max(-55,Math.min(55,drag.ry+(e.clientX-drag.x)*.35));rx=Math.max(-18,Math.min(22,drag.rx-(e.clientY-drag.y)*.2));pintar()});
+const soltar=()=>{if(!drag)return;drag=null;arrancarIdle()};
+escena.addEventListener("pointerup",soltar);escena.addEventListener("pointercancel",soltar);
+$("#fColores").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||+b.dataset.i===actual.ci)return;
+  const ni=+b.dataset.i,m=DATA[actual.mi];
+  origen.classList.remove("levantado");
+  origen=document.querySelector(`.pair[data-m="${actual.mi}"][data-c="${ni}"]`);origen.classList.add("levantado");
+  origen.scrollIntoView({inline:"center",block:"nearest"});
+  actual.ci=ni;llenarFicha();
+  const c=m.cs[ni],img=giro.querySelector("img"),pre=new Image();pre.src=c.img;
+  if(reduce){img.src=c.img;return}
+  cancelAnimationFrame(idle);giro.style.transition="transform .28s ease-in";ry=90;pintar();
+  setTimeout(()=>{img.src=c.img;img.alt=m.n+" "+c.c;const b2=destino(c.w,c.h);
+    Object.assign(vol.style,{transition:"none",left:b2.x+"px",top:b2.y+"px",width:b2.w+"px",height:b2.h+"px"});
+    giro.style.transition="none";ry=-90;pintar();
+    requestAnimationFrame(()=>{giro.style.transition="transform .5s cubic-bezier(.2,.8,.2,1)";ry=-14;pintar();
+      setTimeout(()=>{giro.style.transition="";arrancarIdle()},500)})},280);
+});
+function cerrar(){
+  if(!vol)return;cancelAnimationFrame(idle);
+  stage.classList.remove("listo");
+  const a=origen.querySelector("img").getBoundingClientRect();
+  const left=parseFloat(vol.style.left),top=parseFloat(vol.style.top),w=parseFloat(vol.style.width);
+  giro.style.transition="transform .45s";ry=0;rx=0;pintar();
+  vol.style.transition=reduce?"none":"transform .55s cubic-bezier(.4,0,.2,1)";
+  vol.style.transform=`translate(${a.left-left}px,${a.top-top}px) scale(${a.width/w})`;
+  setTimeout(()=>{stage.classList.remove("on");stage.setAttribute("aria-hidden","true");document.body.style.overflow="";
+    origen.classList.remove("levantado");vol.remove();vol=giro=null;origen.focus({preventScroll:true})},reduce?0:560);
+}
+function abrirDesdeUrl(){const q=new URLSearchParams(location.search),id=q.get("p");if(!id)return;
+  const mi=DATA.findIndex(m=>m.id===id);if(mi<0)return;const ci=Math.max(0,DATA[mi].cs.findIndex(c=>c.s===q.get("c")));
+  const b=document.querySelector(`.pair[data-m="${mi}"][data-c="${ci}"]`);if(b){b.scrollIntoView({block:"center",inline:"center"});setTimeout(()=>abrir(b),300)}}
+pared.addEventListener("click",e=>{const b=e.target.closest(".pair");if(b&&!vol)abrir(b)});
+$("#cerrar").onclick=cerrar;
+addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
+stage.querySelector(".veil").addEventListener("click",cerrar);
+addEventListener("resize",()=>{if(!vol)return;const c=DATA[actual.mi].cs[actual.ci],b=destino(c.w,c.h);
+  Object.assign(vol.style,{transition:"none",left:b.x+"px",top:b.y+"px",width:b.w+"px",height:b.h+"px"})});
+}
+</script>
+</body>
+</html>
