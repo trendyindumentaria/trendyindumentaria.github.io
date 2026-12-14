@@ -1055,7 +1055,7 @@ const CATEGORIAS = {
   "Ropa": ["Remeras y Tops","Camisas y Blusas","Vestidos y Polleras","Pantalones","Shorts","Conjuntos","Sastrería","Abrigos"],
   "Calzado": ["Zapatillas"],
   "Accesorios": [],
-  "Papelería": []
+  "Carteras": []
 };
 // Talles que se ofrecen en las zapatillas a pedido (si la columna "talles" queda vacía)
 const TALLES_PEDIDO = "34,35,36,37,38,39";
@@ -1069,8 +1069,6 @@ const TALLES_PEDIDO = "34,35,36,37,38,39";
 const EJEMPLO = [
   {id:"A01",nombre:"Cartera Bandolera Negra",categoria:"Accesorios",subcategoria:"",precio:42000,talles:"2",descripcion:"Cartera de cuero ecológico con correa regulable y cierre metálico.",caracteristicas:"Material: Cuero ecológico; Color: Negro; Medidas: 24 × 16 cm",tono:"#2A2A2A",nuevo:"si"},
   {id:"A02",nombre:"Cinturón Hebilla Dorada",categoria:"Accesorios",subcategoria:"",precio:15500,talles:"1",descripcion:"Cinturón fino con hebilla dorada, ideal para marcar la cintura.",caracteristicas:"Material: Cuero ecológico; Color: Camel",tono:"#B38B62"},
-  {id:"L01",nombre:"Agenda 2027 Tapa Dura",categoria:"Papelería",subcategoria:"",precio:19900,talles:"5",descripcion:"Agenda semanal 2027 con tapa dura, elástico y cinta señaladora.",caracteristicas:"Formato: A5; Hojas: 160; Diseño: Semana a la vista",tono:"#E8C9C1",nuevo:"si"},
-  {id:"L02",nombre:"Libreta Lisa Beige",categoria:"Papelería",subcategoria:"",precio:8900,talles:"3",descripcion:"Libreta de hojas lisas con tapa de lino.",caracteristicas:"Formato: A6; Hojas: 96",tono:"#D7C4A8"},
   {id:"E01",nombre:"Zapatilla Urbana Beige",categoria:"Calzado",subcategoria:"Zapatillas",precio:71000,talles:"",descripcion:"Zapatilla de cuero ecológico con suela de goma. Modelo a pedido.",caracteristicas:"Material: Cuero ecológico; Color: Beige; Suela: Goma",tono:"#CDB79E",disponible:"pedido"},
   {id:"R01",nombre:"Remera Lino Básica",categoria:"Ropa",subcategoria:"Remeras y Tops",precio:18500,talles:"S,M,L",descripcion:"Remera de lino de corte recto, fresca y fácil de combinar.",caracteristicas:"Tela: Lino; Color: Crudo; Calce: Recto",tono:"#E9E1D4",nuevo:"si"},
   {nombre:"Remera Básica Algodón",categoria:"Ropa",subcategoria:"Remeras y Tops",precio:17500,talles:"S,M",color:"Negro",descripcion:"Remera de algodón peinado, cuello redondo. Disponible en varios colores.",caracteristicas:"Tela: Algodón; Calce: Regular",nuevo:"si"},
@@ -1111,7 +1109,7 @@ const SHAPES = {
   Abrigos:'<path d="M115 66 84 80 60 304 88 309 100 160V345H200V160L212 309 240 304 216 80 185 66 150 100Z"/><path d="M115 66 150 100 150 200 128 140Z M185 66 150 100 150 200 172 140Z" opacity=".55"/>',
   "Sastrería":'<path d="M112 72 84 84 64 290 90 295 102 165V318H198V165L210 295 236 290 216 84 188 72 150 92Z"/><path d="M112 72 150 92 150 205 124 128Z M188 72 150 92 150 205 176 128Z" opacity=".5"/><circle cx="150" cy="222" r="4" opacity=".55"/><path d="M110 250H134M166 250H190" stroke="currentColor" stroke-width="3" opacity=".45"/>',
   Accesorios:'<path d="M90 170H210L225 320H75Z"/><path d="M115 170Q115 110 150 110Q185 110 185 170" fill="none" stroke="currentColor" stroke-width="10"/><rect x="138" y="200" width="24" height="14" rx="3" opacity=".5"/>',
-  "Papelería":'<rect x="85" y="80" width="135" height="240" rx="6"/><rect x="85" y="80" width="18" height="240" opacity=".45"/><rect x="200" y="80" width="8" height="240" opacity=".3"/><rect x="120" y="140" width="70" height="10" rx="3" fill="#fff" opacity=".55"/>',
+  "Carteras":'<path d="M70 165Q72 150 88 150H212Q228 150 230 165L244 300Q246 318 228 318H72Q54 318 56 300Z"/><path d="M108 152Q108 88 150 88Q192 88 192 152" fill="none" stroke="currentColor" stroke-width="9"/><rect x="138" y="190" width="24" height="20" rx="4" fill="#fff" opacity=".55"/>',
   Zapatillas:'<path d="M44 250 56 186Q88 182 110 156H152Q172 198 222 208Q258 214 258 245V262H44Z"/><path d="M44 262H258V278H44Z" opacity=".45"/><g opacity=".5" stroke-width="3" fill="none" stroke="currentColor"><path d="M118 172 132 184M128 166 142 180M138 162 152 176"/></g>'
 };
 function shade(hex, amt){
@@ -1316,15 +1314,15 @@ function renderStatic(){
   // menú desplegable
   $("#ddMenu").innerHTML=`<div><h4>Ropa</h4><button data-cat="Ropa">Ver toda la ropa</button>${CATEGORIAS.Ropa.map(s=>`<button data-cat="${s}">${s}</button>`).join("")}</div>`+
     `<div><h4>Más secciones</h4>${Object.keys(CATEGORIAS).filter(c=>c!=="Ropa").map(c=>`<button data-cat="${c}">${c}</button>`).join("")}</div>`;
-  $("#footCats").innerHTML=[...CATEGORIAS.Ropa,"Calzado","Accesorios","Papelería"].map(s=>`<li><a href="#catalogo" data-cat="${s}">${s}</a></li>`).join("");
+  $("#footCats").innerHTML=[...CATEGORIAS.Ropa,"Calzado","Accesorios","Carteras"].map(s=>`<li><a href="#catalogo" data-cat="${s}">${s}</a></li>`).join("");
 
   // tarjetas de categoría
-  const catTiles=[...CATEGORIAS.Ropa.map(s=>[s,s]),["Calzado","Zapatillas"],["Accesorios","Accesorios"],["Papelería","Papelería"]];
-  const tones={"Remeras y Tops":"#CDB79E","Camisas y Blusas":"#E4CFB2","Vestidos y Polleras":"#A8565E",Pantalones:"#2A2A2A",Shorts:"#B9A48E",Conjuntos:"#6B6A4E","Sastrería":"#7E7A76",Abrigos:"#B38B62",Zapatillas:"#3A3A3A",Accesorios:"#8C6E5A","Papelería":"#D9B9AE"};
+  const catTiles=[...CATEGORIAS.Ropa.map(s=>[s,s]),["Calzado","Zapatillas"],["Accesorios","Accesorios"],["Carteras","Carteras"]];
+  const tones={"Remeras y Tops":"#CDB79E","Camisas y Blusas":"#E4CFB2","Vestidos y Polleras":"#A8565E",Pantalones:"#2A2A2A",Shorts:"#B9A48E",Conjuntos:"#6B6A4E","Sastrería":"#7E7A76",Abrigos:"#B38B62",Zapatillas:"#3A3A3A",Accesorios:"#8C6E5A","Carteras":"#D9B9AE"};
   $("#cats").innerHTML=catTiles.map(([label,shape])=>`<button class="cat" data-cat="${label}"><img src="${fakeIcon(shape,tones[shape])}" alt=""><span>${label}</span></button>`).join("");
 
   // chips
-  $("#chips").innerHTML=["Todos",...CATEGORIAS.Ropa,"Calzado","Accesorios","Papelería"].map(c=>`<button class="chip" data-chip="${c}">${c}</button>`).join("");
+  $("#chips").innerHTML=["Todos",...CATEGORIAS.Ropa,"Calzado","Accesorios","Carteras"].map(c=>`<button class="chip" data-chip="${c}">${c}</button>`).join("");
 
 
 }
