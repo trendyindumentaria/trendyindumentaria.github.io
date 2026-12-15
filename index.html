@@ -1229,7 +1229,7 @@ function normalize(list){
     let fotos=String(p.fotos||"").split(/[,|;\n]/).map(s=>s.trim()).filter(Boolean).map(f=>photoUrl(f,p.categoria));
     if(!fotos.length) fotos=[0,1,2].map(v=>fakePhoto(normSub(p.subcategoria)||p.categoria,p.tono||(color?colorHex(p.color):"#CDB79E"),v));
     const caract=String(p.caracteristicas||"").split(";").map(s=>s.split(":")).filter(a=>a[0]&&a[0].trim()).map(a=>[a[0].trim(),(a.slice(1).join(":")||"").trim()]);
-    return {...p,id:String(p.id||"").trim(),color,colorHex:colorFill(p.color),categoria:String(p.categoria||"").trim(),subcategoria:normSub(p.subcategoria),precio:precioN,opciones,sinDesc:/^no$/i.test(String(p.descuento||"").trim()),talles,stock,sinTalle:sinTalle||(agotado&&talles.length===1&&talles[0]==="-"),encargo,agotado,fotos,caract,nuevo:String(p.nuevo||"").trim().toLowerCase()==="si",orden:i};
+    return {...p,id:String(p.id||"").trim(),color,colorHex:colorFill(p.color),categoria:String(p.categoria||"").trim(),subcategoria:normSub(p.subcategoria),precio:precioN,opciones,sinDesc:/^no$/i.test(String(p.descuento||"").trim()),invierno:/invierno/i.test(String(p.temporada||"")),talles,stock,sinTalle:sinTalle||(agotado&&talles.length===1&&talles[0]==="-"),encargo,agotado,fotos,caract,nuevo:String(p.nuevo||"").trim().toLowerCase()==="si",orden:i};
   }).filter(p=>p.talles.length||p.agotado);
   // juntar las filas del mismo producto en distintos colores
   const out=[],byName={};
@@ -1243,7 +1243,7 @@ function normalize(list){
       base.agotado=base.agotado&&r.agotado;
       if(!base.colores.some(c=>c.nombre===r.color)) base.colores.push({nombre:r.color,hex:r.colorHex,fotos:r.fotos,agotado:r.agotado});
       else base.colores.find(c=>c.nombre===r.color).fotos.push(...r.fotos);
-      base.fotos.push(...r.fotos); base.nuevo=base.nuevo||r.nuevo;
+      base.fotos.push(...r.fotos); base.nuevo=base.nuevo||r.nuevo; base.invierno=base.invierno||r.invierno;
       if(!base.descripcion&&r.descripcion) base.descripcion=r.descripcion;
       if(!base.caract.length&&r.caract.length) base.caract=r.caract;
       return;
@@ -1367,7 +1367,7 @@ function filtered(){
   if(s==="asc") list.sort((a,b)=>a.precio-b.precio);
   else if(s==="desc") list.sort((a,b)=>b.precio-a.precio);
   else if(s==="az") list.sort((a,b)=>a.nombre.localeCompare(b.nombre));
-  else list.sort((a,b)=>(b.nuevo-a.nuevo)||(a.orden-b.orden));
+  else list.sort((a,b)=>((a.invierno?1:0)-(b.invierno?1:0))||(b.nuevo-a.nuevo)||(a.orden-b.orden)); // fuera de temporada (columna temporada = invierno) al final
   list.sort((a,b)=>(a.agotado?1:0)-(b.agotado?1:0)); // sin stock al final (sort estable)
   return list;
 }
